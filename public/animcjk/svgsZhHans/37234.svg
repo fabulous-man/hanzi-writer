@@ -1,0 +1,77 @@
+<!--
+AnimCJK 2016-2026 Copyright FM-SH, https://github.com/parsimonhi/animCJK
+Derived from:
+    MakeMeAHanzi project - https://github.com/skishore/makemeahanzi
+    Arphic PL KaitiM GB font
+    Arphic PL KaitiM Big5 font
+You can redistribute and/or modify this file under the terms of the Arphic Public License
+as published by Arphic Technology Co., Ltd.
+You should have received a copy of this license along with this file.
+If not, see https://ftp.gnu.org/non-gnu/chinese-fonts-truetype/LICENSE.
+-->
+<svg id="z37234" class="acjk" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<style>
+<![CDATA[
+@keyframes zk {
+	to {
+		stroke-dashoffset:0;
+	}
+}
+svg.acjk path[clip-path] {
+	--t:0.8s;
+	animation:zk var(--t) linear forwards var(--d);
+	stroke-dasharray:3337;
+	stroke-dashoffset:3339;
+	stroke-width:128;
+	stroke-linecap:round;
+	fill:none;
+	stroke:#000;
+}
+svg.acjk path[id] {fill:#ccc;}
+]]>
+</style>
+<path id="z37234d1" d="M342 219C420 200 462 189 467 186C484 169 456 158 438 154C424 150 380 162 306 184C269 194 221 201 164 210C141 213 138 221 155 231C173 241 193 246 213 244C234 241 234 241 245 240C266 237 286 231 308 227C331 222 331 222 342 219Z"/>
+<path id="z37234d2" d="M164 374C148 358 81 322 110 384C115 395 121 420 123 510C125 569 125 620 112 677C103 710 111 742 134 771C140 779 147 780 154 772C160 763 164 753 165 742C165 731 166 720 167 710C172 538 169 432 173 401C175 392 172 380 164 374Z"/>
+<path id="z37234d3" d="M402 721C413 759 436 820 468 759C478 737 481 713 479 687C472 623 468 531 464 414C463 395 467 380 476 368C481 360 480 353 475 348C464 337 443 326 413 313C402 308 385 316 355 327C333 334 333 334 322 338C305 343 288 348 270 353C247 358 247 358 235 361C204 367 180 371 164 374C155 376 164 403 173 401C186 399 218 391 235 388C258 383 258 383 269 381C285 377 303 372 321 368C340 363 340 363 350 361C375 354 393 350 405 361C422 376 428 460 421 612C417 631 419 679 405 694C399 701 400 712 402 721Z"/>
+<path id="z37234d4" d="M213 244C213 254 235 244 235 361C235 379 235 379 235 388C235 429 223 472 206 516C192 554 185 581 224 523C253 478 267 432 269 381C270 362 270 362 270 353C271 322 270 288 271 270C271 253 265 245 245 240C234 238 208 234 213 244Z"/>
+<path id="z37234d5" d="M355 327C358 302 362 275 372 248C377 232 366 226 342 219C331 215 302 217 308 227C329 268 323 293 322 338C321 358 321 358 321 368C317 461 316 511 344 528C353 533 365 533 380 531C396 528 407 522 413 515C417 508 417 504 414 501C407 495 394 495 375 497C350 498 338 436 350 361C353 338 353 338 355 327Z"/>
+<path id="z37234d6" d="M206 612C190 616 206 636 233 632C281 623 324 616 360 611C391 605 370 582 339 578C324 575 303 578 278 587C253 595 229 604 206 612Z"/>
+<path id="z37234d7" d="M165 742C180 742 289 727 402 721C411 721 413 699 405 694C360 663 360 683 167 710C157 712 154 742 165 742Z"/>
+<path id="z37234d8" d="M579 202C559 192 506 171 528 214C545 249 558 297 567 356C569 373 575 388 585 401C607 430 611 399 610 383C609 372 609 361 608 351C601 300 595 248 593 230C591 220 589 206 579 202Z"/>
+<path id="z37234d9" d="M788 322C800 269 816 236 833 220C849 204 849 189 833 179C794 154 772 143 768 143C761 142 754 143 747 148C714 167 659 186 579 202C569 204 583 234 593 230C615 222 654 213 712 200C767 186 758 218 752 245C746 267 741 292 734 320C731 338 784 340 788 322Z"/>
+<path id="z37234d10" d="M610 383C623 384 668 372 801 355C831 351 807 331 788 322C773 313 752 316 734 320C686 332 644 343 608 351C597 353 599 383 610 383Z"/>
+<path id="z37234d11" d="M676 506C776 485 827 469 831 467C853 449 809 434 800 433C780 429 760 433 742 440C680 462 614 475 545 484C520 486 518 494 535 506C567 529 602 520 636 514C663 509 663 509 676 506Z"/>
+<path id="z37234d12" d="M699 639C726 632 768 622 828 617C834 616 866 602 825 585C778 565 737 586 701 596C666 605 666 605 649 609C627 614 587 618 531 629C513 632 511 638 526 649C564 676 608 659 650 650C683 643 683 643 699 639Z"/>
+<path id="z37234d13" d="M694 756C694 713 697 674 699 639C700 610 700 610 701 596C704 528 711 530 676 506C664 499 631 501 636 514C642 528 647 559 649 609C650 636 650 636 650 650C650 678 650 716 651 763C651 778 694 771 694 756Z"/>
+<path id="z37234d14" d="M651 763C597 771 539 777 479 787C466 788 464 795 474 805C498 829 527 826 539 823C623 800 743 789 900 789C931 789 929 769 913 757C858 717 859 729 694 756C665 761 665 761 651 763Z"/>
+<defs>
+	<clipPath id="z37234c1"><use href="#z37234d1"/></clipPath>
+	<clipPath id="z37234c2"><use href="#z37234d2"/></clipPath>
+	<clipPath id="z37234c3"><use href="#z37234d3"/></clipPath>
+	<clipPath id="z37234c4"><use href="#z37234d4"/></clipPath>
+	<clipPath id="z37234c5"><use href="#z37234d5"/></clipPath>
+	<clipPath id="z37234c6"><use href="#z37234d6"/></clipPath>
+	<clipPath id="z37234c7"><use href="#z37234d7"/></clipPath>
+	<clipPath id="z37234c8"><use href="#z37234d8"/></clipPath>
+	<clipPath id="z37234c9"><use href="#z37234d9"/></clipPath>
+	<clipPath id="z37234c10"><use href="#z37234d10"/></clipPath>
+	<clipPath id="z37234c11"><use href="#z37234d11"/></clipPath>
+	<clipPath id="z37234c12"><use href="#z37234d12"/></clipPath>
+	<clipPath id="z37234c13"><use href="#z37234d13"/></clipPath>
+	<clipPath id="z37234c14"><use href="#z37234d14"/></clipPath>
+</defs>
+<path style="--d:1s;" pathLength="3333" clip-path="url(#z37234c1)" d="M155 220L466 169"/>
+<path style="--d:2s;" pathLength="3333" clip-path="url(#z37234c2)" d="M109 357L145 403L145 773"/>
+<path style="--d:3s;" pathLength="3333" clip-path="url(#z37234c3)" d="M166 382L396 333L447 368L440 780"/>
+<path style="--d:4s;" pathLength="3333" clip-path="url(#z37234c4)" d="M221 244L248 266L252 383L200 547"/>
+<path style="--d:5s;" pathLength="3333" clip-path="url(#z37234c5)" d="M313 222L346 249L338 486L358 512L410 510"/>
+<path style="--d:6s;" pathLength="3333" clip-path="url(#z37234c6)" d="M206 620L370 598"/>
+<path style="--d:7s;" pathLength="3333" clip-path="url(#z37234c7)" d="M162 732L407 709"/>
+<path style="--d:8s;" pathLength="3333" clip-path="url(#z37234c8)" d="M530 192L568 238L596 408"/>
+<path style="--d:9s;" pathLength="3333" clip-path="url(#z37234c9)" d="M582 210L775 179L800 202L757 332"/>
+<path style="--d:10s;" pathLength="3333" clip-path="url(#z37234c10)" d="M602 365L809 342"/>
+<path style="--d:11s;" pathLength="3333" clip-path="url(#z37234c11)" d="M532 492L597 498L831 454"/>
+<path style="--d:12s;" pathLength="3333" clip-path="url(#z37234c12)" d="M525 638L841 600"/>
+<path style="--d:13s;" pathLength="3333" clip-path="url(#z37234c13)" d="M643 511L675 557L664 768"/>
+<path style="--d:14s;" pathLength="3333" clip-path="url(#z37234c14)" d="M471 794L820 761L920 773"/>
+</svg>

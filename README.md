@@ -1,0 +1,46 @@
+# 一笔一画 · 汉字笔顺练习
+
+一个完全使用本地数据的简体中文笔顺学习网页。输入单个汉字，或粘贴一段文字，即可查看 animCJK 笔顺动画、总笔画数，以及“已有笔画 + 当前新增笔画高亮”的逐画累计图。
+
+## 已实现功能
+
+- 单个汉字搜索与手动重新播放
+- 段落练习支持“上一个字 / 下一个字”连续切换
+- 当前字笔顺动画自动循环
+- 总笔画数与逐画累计静态图
+- 当前新增笔画使用朱红色高亮
+- 段落提取、非汉字过滤、按首次出现顺序去重
+- 汉字选择栏最多显示两行，超出部分使用滚动条查看
+- 桌面端、平板和手机响应式布局
+- 8,014 个 animCJK 简体中文 SVG 均随项目本地部署
+
+## 本地运行
+
+需要 Node.js 20.19+ 或 22.12+。
+
+```bash
+npm install
+npm run dev
+```
+
+浏览器访问终端显示的本地地址（通常为 `http://localhost:5173`）。
+
+## 测试与构建
+
+```bash
+npm test -- --run
+npm run build
+```
+
+构建结果位于 `dist/`。项目使用相对资源路径，因此可以把 `dist/` 部署在网站根目录或任意子目录；请通过静态 HTTP 服务器访问，不要直接双击 `index.html` 使用 `file://` 打开。
+
+## 数据来源与许可
+
+简体字数据来自 [parsimonhi/animCJK](https://github.com/parsimonhi/animCJK) 的 `svgsZhHans`，本地同步版本：`ec5e17cca76c87587790bcbce5ea0b4d4fb753d6`。
+
+上游许可文件随数据保存在：
+
+- `public/animcjk/licenses/COPYING.txt`
+- `public/animcjk/licenses/LGPL.txt`
+
+应用界面与业务代码位于 `src/`，未修改上游 SVG 内容。
