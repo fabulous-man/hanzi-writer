@@ -2,6 +2,15 @@
 
 一个完全使用本地数据的简体中文笔顺学习网页。输入单个汉字，或粘贴一段文字，即可查看 animCJK 笔顺动画、总笔画数，以及“已有笔画 + 当前新增笔画高亮”的逐画累计图。
 
+## 在线访问
+
+[![Deploy to GitHub Pages](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml)
+
+- GitHub Pages：[https://fabulous-man.github.io/hanzi-writer/](https://fabulous-man.github.io/hanzi-writer/)
+- 自动部署：[GitHub Actions](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml)
+
+每次向 `main` 分支推送代码时，GitHub Actions 会自动运行测试、构建项目并更新 GitHub Pages。
+
 ## 已实现功能
 
 - 单个汉字搜索与手动重新播放
