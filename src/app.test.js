@@ -52,6 +52,32 @@ describe('createHanziApp', () => {
     expect(root.querySelector('[data-current-character]').textContent).toBe('山');
   });
 
+  it('loads the common 1000-character textbook into the practice list', async () => {
+    const app = createHanziApp(root, { fetchSvg });
+    const textbookButton = root.querySelector(
+      '[data-practice-book="common-hanzi-1000"]',
+    );
+
+    expect(textbookButton.textContent).toContain('常见汉字1000');
+    expect(textbookButton.textContent).toContain('去重后 980 字');
+
+    textbookButton.click();
+    await app.whenIdle();
+
+    expect(root.querySelector('[data-practice-input]').value).toContain('八 刀 儿 几 人');
+    expect(root.querySelector('[data-character-total]').textContent).toBe('980');
+    expect(root.querySelectorAll('[data-character-option]')).toHaveLength(980);
+    expect(root.querySelector('[data-current-character]').textContent).toBe('八');
+    expect(fetchSvg).toHaveBeenLastCalledWith('八');
+    expect(textbookButton.getAttribute('aria-pressed')).toBe('true');
+
+    const textarea = root.querySelector('[data-practice-input]');
+    textarea.value += '新';
+    textarea.dispatchEvent(new InputEvent('input', { bubbles: true }));
+
+    expect(textbookButton.getAttribute('aria-pressed')).toBe('false');
+  });
+
   it('supports single-character search and renders stroke count plus cumulative cards', async () => {
     const app = createHanziApp(root, { fetchSvg });
     const input = root.querySelector('[data-search-input]');

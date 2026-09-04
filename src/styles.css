@@ -259,6 +259,80 @@ textarea::placeholder {
   line-height: 1.65;
 }
 
+.practice-book-shelf {
+  margin: 10px 0 22px;
+  padding: 14px;
+  background: rgb(236 227 210 / 58%);
+  border: 1px solid var(--line);
+}
+
+.practice-book-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.practice-book-heading strong {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.practice-book-heading span {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.practice-book-list {
+  display: grid;
+  gap: 8px;
+}
+
+.practice-book-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--ink);
+  text-align: left;
+  background: rgb(255 253 246 / 78%);
+  border: 1px solid #c9bca8;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.practice-book-card > span {
+  padding: 3px 7px;
+  color: var(--cinnabar-deep);
+  background: rgb(163 58 50 / 9%);
+  border: 1px solid rgb(163 58 50 / 28%);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.practice-book-card strong {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.practice-book-card small {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+
+.practice-book-card:hover,
+.practice-book-card:focus-visible,
+.practice-book-card[aria-pressed="true"] {
+  background: #fffaf0;
+  border-color: var(--cinnabar);
+  box-shadow: inset 3px 0 0 var(--cinnabar);
+  outline: none;
+}
+
 .paragraph-panel label {
   display: block;
   margin: 8px 0 10px;
@@ -893,6 +967,20 @@ footer p {
     width: 100%;
     justify-content: center;
     padding: 11px 16px;
+  }
+
+  .practice-book-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .practice-book-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .practice-book-card small {
+    grid-column: 1 / -1;
   }
 
   .paragraph-actions,

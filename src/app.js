@@ -4,6 +4,7 @@ import {
   getHanziAssetPath,
   parseAnimCjkSvg,
 } from './hanzi.js';
+import { PRACTICE_BOOKS } from './practice-books.js';
 
 const DEFAULT_PRACTICE_TEXT = '春眠不觉晓，处处闻啼鸟。';
 
@@ -17,7 +18,23 @@ async function fetchLocalHanziSvg(character) {
   return response.text();
 }
 
-function appTemplate(initialText) {
+function appTemplate(initialText, practiceBooks) {
+  const practiceBookButtons = practiceBooks
+    .map(
+      (book) => `
+        <button
+          class="practice-book-card"
+          type="button"
+          data-practice-book="${book.id}"
+          aria-pressed="false"
+        >
+          <span>内置课本</span>
+          <strong>${book.title}</strong>
+          <small>${book.entryCount} 字条目 · 去重后 ${book.uniqueCount} 字</small>
+        </button>`,
+    )
+    .join('');
+
   return `
     <div class="site-shell">
       <header class="masthead">
@@ -56,8 +73,15 @@ function appTemplate(initialText) {
 
           <div class="paragraph-panel">
             <div class="section-kicker"><span>02</span> 多字练习</div>
+            <div class="practice-book-shelf" data-practice-books aria-label="练习课本">
+              <div class="practice-book-heading">
+                <strong>练习课本</strong>
+                <span>选择内置字表，一键开始连续练习</span>
+              </div>
+              <div class="practice-book-list">${practiceBookButtons}</div>
+            </div>
             <form data-practice-form>
-              <label for="practice-text">粘贴一段诗文</label>
+              <label for="practice-text">或粘贴一段文字</label>
               <textarea
                 id="practice-text"
                 data-practice-input
@@ -173,7 +197,11 @@ function appTemplate(initialText) {
 
 export function createHanziApp(
   root,
-  { fetchSvg = fetchLocalHanziSvg, initialText = DEFAULT_PRACTICE_TEXT } = {},
+  {
+    fetchSvg = fetchLocalHanziSvg,
+    initialText = DEFAULT_PRACTICE_TEXT,
+    practiceBooks = PRACTICE_BOOKS,
+  } = {},
 ) {
   if (!root) {
     throw new Error('A root element is required to create the Hanzi app.');
@@ -191,7 +219,7 @@ export function createHanziApp(
     destroyed: false,
   };
 
-  root.innerHTML = appTemplate(initialText);
+  root.innerHTML = appTemplate(initialText, practiceBooks);
 
   const elements = {
     characterList: root.querySelector('[data-character-list]'),
@@ -208,6 +236,7 @@ export function createHanziApp(
     searchInput: root.querySelector('[data-search-input]'),
     practiceForm: root.querySelector('[data-practice-form]'),
     practiceInput: root.querySelector('[data-practice-input]'),
+    practiceBookShelf: root.querySelector('[data-practice-books]'),
   };
 
   function setStatus(message, type = 'info') {
@@ -405,6 +434,12 @@ export function createHanziApp(
     return loadCharacter(characters[0]);
   }
 
+  function setActivePracticeBook(bookId) {
+    root.querySelectorAll('[data-practice-book]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.practiceBook === bookId));
+    });
+  }
+
   elements.searchForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const [character] = extractUniqueHanzi(elements.searchInput.value);
@@ -433,6 +468,22 @@ export function createHanziApp(
       return;
     }
 
+    state.pendingPromise = replacePracticeCharacters(characters);
+  });
+
+  elements.practiceInput.addEventListener('input', () => setActivePracticeBook(null));
+
+  elements.practiceBookShelf.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-practice-book]');
+    const practiceBook = practiceBooks.find((book) => book.id === button?.dataset.practiceBook);
+
+    if (!practiceBook) {
+      return;
+    }
+
+    const characters = extractUniqueHanzi(practiceBook.text);
+    elements.practiceInput.value = practiceBook.text.trim();
+    setActivePracticeBook(practiceBook.id);
     state.pendingPromise = replacePracticeCharacters(characters);
   });
 
