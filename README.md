@@ -24,6 +24,26 @@
 - 桌面端、平板和手机响应式布局
 - 8,014 个 animCJK 简体中文 SVG 均随项目本地部署
 
+## 添加与发布练习课本
+
+项目会在构建时自动读取根目录 `textbooks/` 中的所有 `.txt` 文件：
+
+1. 把 UTF-8 编码的课本文字保存为 `textbooks/课本名称.txt`。
+2. TXT 文件名会显示为课本名称；内容中的标点、数字、空格会被忽略，重复汉字会自动去重。
+3. 本地校验课本：
+
+   ```bash
+   npm run textbooks:validate
+   ```
+
+4. 自动校验、测试、构建、提交、推送并等待 GitHub Pages 部署：
+
+   ```bash
+   npm run textbooks:publish
+   ```
+
+发布前需确保 GitHub CLI 已登录（`gh auth status`）。发布命令必须在 `main` 分支运行，并要求工作区只包含 `textbooks/` 顶层的小写 `.txt` 改动，以免自动提交夹带其他文件。脚本会使用提交信息 `chore(textbooks): 更新练习课本`，推送后自动等待 `deploy-pages.yml` 对应的 GitHub Action 完成。新增课本不需要再修改 JavaScript 或 workflow。
+
 ## 本地运行
 
 需要 Node.js 20.19+ 或 22.12+。
