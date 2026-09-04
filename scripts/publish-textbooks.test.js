@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { basename, isAbsolute } from 'node:path';
+import { stat } from 'node:fs/promises';
+import { isAbsolute, join } from 'node:path';
 
 import {
   assertOnlyTextbookChanges,
@@ -53,10 +54,10 @@ describe('textbook publishing automation', () => {
     expect(findWorkflowRun([], 'current')).toBeNull();
   });
 
-  it('resolves the repository root as a native absolute path', () => {
+  it('resolves the repository root as a native absolute path', async () => {
     const repositoryRoot = getRepositoryRoot();
 
     expect(isAbsolute(repositoryRoot)).toBe(true);
-    expect(basename(repositoryRoot)).toBe('hanzi_wirter');
+    expect((await stat(join(repositoryRoot, 'package.json'))).isFile()).toBe(true);
   });
 });
