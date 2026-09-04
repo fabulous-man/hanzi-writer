@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate textbooks
+        run: npm run textbooks:validate
+
       - name: Run tests
         run: npm test -- --run
 

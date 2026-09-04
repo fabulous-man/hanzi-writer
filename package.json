@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "textbooks:validate": "node scripts/validate-textbooks.mjs",
+    "textbooks:publish": "node scripts/publish-textbooks.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0",
