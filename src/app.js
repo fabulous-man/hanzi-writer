@@ -8,6 +8,15 @@ import { PRACTICE_BOOKS } from './practice-books.js';
 
 const DEFAULT_PRACTICE_TEXT = '春眠不觉晓，处处闻啼鸟。';
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 async function fetchLocalHanziSvg(character) {
   const response = await fetch(getHanziAssetPath(character, import.meta.env.BASE_URL));
 
@@ -25,12 +34,12 @@ function appTemplate(initialText, practiceBooks) {
         <button
           class="practice-book-card"
           type="button"
-          data-practice-book="${book.id}"
+          data-practice-book="${escapeHtml(book.id)}"
           aria-pressed="false"
         >
           <span>内置课本</span>
-          <strong>${book.title}</strong>
-          <small>${book.entryCount} 字条目 · 去重后 ${book.uniqueCount} 字</small>
+          <strong>${escapeHtml(book.title)}</strong>
+          <small>${escapeHtml(book.entryCount)} 字条目 · 去重后 ${escapeHtml(book.uniqueCount)} 字</small>
         </button>`,
     )
     .join('');

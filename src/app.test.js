@@ -54,8 +54,8 @@ describe('createHanziApp', () => {
 
   it('loads the common 1000-character textbook into the practice list', async () => {
     const app = createHanziApp(root, { fetchSvg });
-    const textbookButton = root.querySelector(
-      '[data-practice-book="common-hanzi-1000"]',
+    const textbookButton = Array.from(root.querySelectorAll('[data-practice-book]')).find((button) =>
+      button.textContent.includes('常见汉字1000'),
     );
 
     expect(textbookButton.textContent).toContain('常见汉字1000');
@@ -76,6 +76,25 @@ describe('createHanziApp', () => {
     textarea.dispatchEvent(new InputEvent('input', { bubbles: true }));
 
     expect(textbookButton.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('renders textbook file names as text instead of executable markup', () => {
+    createHanziApp(root, {
+      fetchSvg,
+      practiceBooks: [
+        {
+          id: 'textbook-safe',
+          title: '识字<img src=x onerror="alert(1)">',
+          entryCount: 2,
+          uniqueCount: 2,
+          text: '天地',
+        },
+      ],
+    });
+
+    const textbookButton = root.querySelector('[data-practice-book]');
+    expect(textbookButton.querySelector('img')).toBeNull();
+    expect(textbookButton.textContent).toContain('识字<img src=x');
   });
 
   it('supports single-character search and renders stroke count plus cumulative cards', async () => {
