@@ -4,12 +4,12 @@
 
 ## 在线访问
 
-[![Deploy to GitHub Pages](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml)
+[![Deploy to Tokyo server](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-server.yml)
 
-- GitHub Pages：[https://fabulous-man.github.io/hanzi-writer/](https://fabulous-man.github.io/hanzi-writer/)
-- 自动部署：[GitHub Actions](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-pages.yml)
+- 网站：[https://hanzi.cuitsoftware.online](https://hanzi.cuitsoftware.online)
+- 自动部署：[GitHub Actions](https://github.com/fabulous-man/hanzi-writer/actions/workflows/deploy-server.yml)
 
-每次向 `main` 分支推送代码时，GitHub Actions 会自动运行测试、构建项目并更新 GitHub Pages。
+源码仓库保持私有。每次向 `main` 分支推送代码时，GitHub Actions 会自动运行课本校验、测试和构建，再通过专用 SSH 部署账号将版本发布到 Nginx 服务器。
 
 ## 已实现功能
 
@@ -36,13 +36,24 @@
    npm run textbooks:validate
    ```
 
-4. 自动校验、测试、构建、提交、推送并等待 GitHub Pages 部署：
+4. 自动校验、测试、构建、提交、推送并等待服务器部署：
 
    ```bash
    npm run textbooks:publish
    ```
 
-发布前需确保 GitHub CLI 已登录（`gh auth status`）。发布命令必须在 `main` 分支运行，并要求工作区只包含 `textbooks/` 顶层的小写 `.txt` 改动，以免自动提交夹带其他文件。脚本会使用提交信息 `chore(textbooks): 更新练习课本`，推送后自动等待 `deploy-pages.yml` 对应的 GitHub Action 完成。新增课本不需要再修改 JavaScript 或 workflow。
+发布前需确保 GitHub CLI 已登录（`gh auth status`）。发布命令必须在 `main` 分支运行，并要求工作区只包含 `textbooks/` 顶层的小写 `.txt` 改动，以免自动提交夹带其他文件。脚本会使用提交信息 `chore(textbooks): 更新练习课本`，推送后自动等待 `deploy-server.yml` 对应的 GitHub Action 完成。新增课本不需要再修改 JavaScript 或 workflow。
+
+## 服务器部署
+
+生产站点由 `Tokyo_1` 上的 Nginx 提供，静态文件位于 `/var/www/hanzi-writer`。部署工作流使用以下 GitHub Actions Secrets：
+
+- `DEPLOY_HOST`：服务器地址
+- `DEPLOY_USER`：无 sudo 权限的专用部署账号
+- `DEPLOY_SSH_KEY`：专用部署私钥
+- `DEPLOY_KNOWN_HOSTS`：固定的 SSH 主机公钥
+
+工作流将每次构建存入以 Git commit SHA 命名的 `releases/` 目录，通过 `current` 软链接原子切换版本。部署密钥和服务器信息不得提交到 Git 仓库。
 
 ## 本地运行
 

@@ -8,9 +8,14 @@ import {
   formatCapturedOutput,
   getRepositoryRoot,
   parseGitStatus,
+  WORKFLOW_FILE,
 } from './publish-textbooks.mjs';
 
 describe('textbook publishing automation', () => {
+  it('waits for the private-repository server deployment workflow', () => {
+    expect(WORKFLOW_FILE).toBe('deploy-server.yml');
+  });
+
   it('parses null-delimited Git status without breaking Chinese or spaced paths', () => {
     const changes = parseGitStatus(
       ' M textbooks/常见汉字1000.txt\0?? textbooks/小学 生字.txt\0',

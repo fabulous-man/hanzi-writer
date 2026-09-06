@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const WORKFLOW_FILE = 'deploy-pages.yml';
+export const WORKFLOW_FILE = 'deploy-server.yml';
 const COMMIT_MESSAGE = 'chore(textbooks): 更新练习课本';
 const TEXTBOOK_PATH_PATTERN = /^textbooks\/[^/]+\.txt$/;
 const REPOSITORY_ROOT = getRepositoryRoot();
@@ -94,7 +94,7 @@ export function findWorkflowRun(runs, headSha) {
 }
 
 async function waitForWorkflow(headSha) {
-  console.log('正在等待 GitHub Pages Action 启动…');
+  console.log('正在等待服务器部署 Action 启动…');
 
   for (let attempt = 0; attempt < 30; attempt += 1) {
     const output = run(
@@ -131,7 +131,7 @@ async function waitForWorkflow(headSha) {
     await delay(2000);
   }
 
-  throw new Error('推送成功，但 60 秒内未找到对应的 GitHub Pages Action。');
+  throw new Error('推送成功，但 60 秒内未找到对应的服务器部署 Action。');
 }
 
 async function main() {
@@ -177,7 +177,7 @@ async function main() {
   run('git', ['push', 'origin', 'main']);
 
   await waitForWorkflow(headSha);
-  console.log('✓ 课本已提交、推送，并通过 GitHub Pages Action 部署。');
+  console.log('✓ 课本已提交、推送，并通过 GitHub Action 部署到服务器。');
 }
 
 const entryPoint = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : '';
