@@ -12,8 +12,8 @@ import {
 } from './publish-textbooks.mjs';
 
 describe('textbook publishing automation', () => {
-  it('waits for the private-repository server deployment workflow', () => {
-    expect(WORKFLOW_FILE).toBe('deploy-server.yml');
+  it('waits for the GitHub Pages deployment workflow', () => {
+    expect(WORKFLOW_FILE).toBe('deploy-pages.yml');
   });
 
   it('parses null-delimited Git status without breaking Chinese or spaced paths', () => {

@@ -15,9 +15,9 @@ describe('project textbook automation configuration', () => {
     );
   });
 
-  it('validates and tests before building in the server deployment workflow', async () => {
+  it('validates and tests before building in the GitHub Pages workflow', async () => {
     const workflow = await readFile(
-      new URL('../.github/workflows/deploy-server.yml', import.meta.url),
+      new URL('../.github/workflows/deploy-pages.yml', import.meta.url),
       'utf8',
     );
 
@@ -30,46 +30,27 @@ describe('project textbook automation configuration', () => {
     );
   });
 
-  it('deploys a SHA-addressed release through dedicated SSH secrets', async () => {
+  it('deploys the build artifact with minimal GitHub Pages permissions', async () => {
     const workflow = await readFile(
-      new URL('../.github/workflows/deploy-server.yml', import.meta.url),
-      'utf8',
-    );
-    const deployScript = await readFile(
-      new URL('./deploy-release.sh', import.meta.url),
+      new URL('../.github/workflows/deploy-pages.yml', import.meta.url),
       'utf8',
     );
 
     expect(workflow).toContain('contents: read');
-    expect(workflow).not.toContain('pages: write');
-    expect(workflow).toContain('secrets.DEPLOY_HOST');
-    expect(workflow).toContain('secrets.DEPLOY_USER');
-    expect(workflow).toContain('secrets.DEPLOY_SSH_KEY');
-    expect(workflow).toContain('secrets.DEPLOY_KNOWN_HOSTS');
-    expect(workflow).toContain('scripts/deploy-release.sh');
-    expect(workflow).toContain('$GITHUB_SHA');
-    expect(workflow.indexOf('secrets.DEPLOY_SSH_KEY')).toBeGreaterThan(
-      workflow.indexOf('run: npm run build'),
-    );
-    expect(workflow.indexOf('secrets.DEPLOY_HOST')).toBeGreaterThan(
-      workflow.indexOf('run: npm run build'),
-    );
-
-    expect(deployScript).toContain('set -Eeuo pipefail');
-    expect(deployScript).toContain('/var/www/hanzi-writer/releases');
-    expect(deployScript).toContain('ln -sfn');
-    expect(deployScript).toContain('mv -Tf');
+    expect(workflow).toContain('pages: write');
+    expect(workflow).toContain('id-token: write');
+    expect(workflow).toContain('actions/checkout@v7');
+    expect(workflow).toContain('actions/setup-node@v7');
+    expect(workflow).toContain('actions/configure-pages@v6');
+    expect(workflow).toContain('actions/upload-pages-artifact@v5');
+    expect(workflow).toContain('actions/deploy-pages@v5');
+    expect(workflow).toContain('path: dist');
   });
 
-  it('does not keep the retired GitHub Pages workflow', async () => {
+  it('does not keep the retired SSH server deployment', async () => {
     await expect(
-      access(new URL('../.github/workflows/deploy-pages.yml', import.meta.url)),
+      access(new URL('../.github/workflows/deploy-server.yml', import.meta.url)),
     ).rejects.toThrow();
-  });
-
-  it('keeps deployment shell scripts on LF line endings', async () => {
-    const attributes = await readFile(new URL('../.gitattributes', import.meta.url), 'utf8');
-
-    expect(attributes).toContain('*.sh text eol=lf');
+    await expect(access(new URL('./deploy-release.sh', import.meta.url))).rejects.toThrow();
   });
 });
